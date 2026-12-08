@@ -1,0 +1,14 @@
+{
+  "name": "apilimiter-monorepo",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "test": "node --test \"packages/*/test/*.test.ts\""
+  },
+  "devDependencies": {
+    "ioredis": "^6.1.1"
+  }
+}
