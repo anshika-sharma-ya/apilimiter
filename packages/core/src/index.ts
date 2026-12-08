@@ -32,17 +32,37 @@ function sourceFiles(dir: string): string[] {
 const calleeName = (e: ts.Expression): string | undefined =>
   ts.isIdentifier(e) ? e.text : ts.isPropertyAccessExpression(e) ? e.name.text : undefined;
 
-interface Route { method: string; path: string; obj: string; pos: number; line: number; protectedInline: boolean; file: string }
+interface Route {
+  method: string; path: string; obj: string; pos: number; line: number; protectedInline: boolean; file: string;
+  /** offset of the first handler argument, where a limiter can be spliced in (direct routes only) */
+  handlerPos?: number;
+}
+
+export type ScannedFile = ReturnType<typeof scanFile>;
 
 function scanFile(file: string, root: string) {
-  const sf = ts.createSourceFile(file, readFileSync(file, "utf8"), ts.ScriptTarget.Latest, true);
+  const text = readFileSync(file, "utf8");
+  const sf = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true);
   const rel = relative(root, file).replaceAll("\\", "/");
   const limiterFns = new Set<string>(); // functions imported from limiter packages: rateLimit, RateLimiterMemory...
   const limiters = new Set<string>(); // variables holding a limiter middleware
   const routes: Route[] = [];
   const uses: { obj: string; pos: number }[] = []; // obj.use(limiter) with no path
   const appObjs = new Set<string>(); // const app = express()
+  const appDecls: { name: string; end: number }[] = []; // end offset of `const app = express()` statements
   let trustProxy = false;
+  let esm = false;
+  // End of the leading import/require block: inserted code there runs before any app code.
+  let importEnd = 0;
+  let leading = true;
+  for (const st of sf.statements) {
+    const isImport = ts.isImportDeclaration(st);
+    const isRequire = ts.isVariableStatement(st) && st.declarationList.declarations.every((d) => d.initializer && ts.isCallExpression(d.initializer) && calleeName(d.initializer.expression) === "require");
+    const isDirective = ts.isExpressionStatement(st) && ts.isStringLiteral(st.expression); // "use strict"
+    if (isImport) esm = true;
+    if (leading && (isImport || isRequire || isDirective)) importEnd = st.end;
+    else leading = false;
+  }
 
   const isLimiter = (e: ts.Expression): boolean =>
     (ts.isIdentifier(e) && limiters.has(e.text)) ||
@@ -63,7 +83,10 @@ function scanFile(file: string, root: string) {
       if (isRequire && ts.isIdentifier(n.name)) limiterFns.add(n.name.text);
       if (isRequire && ts.isObjectBindingPattern(n.name)) n.name.elements.forEach((el) => ts.isIdentifier(el.name) && limiterFns.add(el.name.text));
       if (ts.isIdentifier(n.name) && isLimiter(init)) limiters.add(n.name.text);
-      if (ts.isIdentifier(n.name) && ts.isCallExpression(init) && calleeName(init.expression) === "express") appObjs.add(n.name.text);
+      if (ts.isIdentifier(n.name) && ts.isCallExpression(init) && calleeName(init.expression) === "express") {
+        appObjs.add(n.name.text);
+        appDecls.push({ name: n.name.text, end: n.parent.parent.end });
+      }
     }
     if (ts.isCallExpression(n) && ts.isPropertyAccessExpression(n.expression)) {
       const method = n.expression.name.text;
@@ -76,7 +99,7 @@ function scanFile(file: string, root: string) {
         uses.push({ obj: n.expression.expression.getText(sf), pos: n.getStart() });
       }
       if (METHODS.has(method) && args.length >= 2 && ts.isStringLiteralLike(args[0])) {
-        routes.push({ method: method.toUpperCase(), path: args[0].text, obj: n.expression.expression.getText(sf), pos: n.getStart(), line, protectedInline: args.slice(1, -1).some(isLimiter), file: rel });
+        routes.push({ method: method.toUpperCase(), path: args[0].text, obj: n.expression.expression.getText(sf), pos: n.getStart(), line, protectedInline: args.slice(1, -1).some(isLimiter), file: rel, handlerPos: args[1].getStart() });
       }
       // x.route('/p').get(h).post(h): walk down the chain to find route('/p')
       if (METHODS.has(method) && args.length >= 1 && !ts.isStringLiteralLike(args[0])) {
@@ -91,22 +114,28 @@ function scanFile(file: string, root: string) {
   };
   visit(sf);
   const globalUses = uses.filter((u) => appObjs.has(u.obj));
-  return { routes, uses, globalUses, trustProxy, usesLimiter: limiterFns.size > 0 };
+  return { file, rel, text, esm, importEnd, appDecls, routes, uses, globalUses, trustProxy, usesLimiter: limiterFns.size > 0 };
 }
 
-interface Config { ignore?: string[] }
+export interface Config { ignore?: string[] }
 
-const ignored = (cfg: Config, method: string, path: string) =>
+export const ignored = (cfg: Config, method: string, path: string) =>
   (cfg.ignore ?? []).some((pattern) => {
     const [m, p] = pattern.includes(" ") ? pattern.split(" ") : [undefined, pattern];
     if (m && m.toUpperCase() !== method) return false;
     return p.endsWith("*") ? path.startsWith(p.slice(0, -1)) : path === p;
   });
 
-export function audit(root: string): Finding[] {
+export function scanProject(root: string) {
   const cfgPath = join(root, "apilimiter.config.json");
   const cfg: Config = existsSync(cfgPath) ? JSON.parse(readFileSync(cfgPath, "utf8")) : {};
-  const files = sourceFiles(root).map((f) => scanFile(f, root));
+  return { cfg, files: sourceFiles(root).map((f) => scanFile(f, root)) };
+}
+
+export const AUTH_ROUTE = AUTH_PATH;
+
+export function audit(root: string): Finding[] {
+  const { cfg, files } = scanProject(root);
   const hasGlobal = files.some((f) => f.globalUses.length > 0);
   const findings: Finding[] = [];
 
@@ -128,3 +157,6 @@ export function audit(root: string): Finding[] {
   }
   return findings.sort((a, b) => RISK_ORDER[a.risk] - RISK_ORDER[b.risk]);
 }
+
+export { add, type AddOptions, type Edit } from "./add.ts";
+export { bench, type BenchOptions, type BenchResult } from "./bench.ts";

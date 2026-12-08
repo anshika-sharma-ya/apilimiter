@@ -8,7 +8,37 @@ Rate limiting for Express APIs, plus a tool that finds the routes you forgot to 
 |---|---|
 | `packages/limiter` (`apilimiter`) | Token-bucket middleware. Redis-backed and atomic, so 500 simultaneous requests against a limit of 100 let exactly 100 through. |
 | `packages/core` | Route scanner used by the CLI (and later the skills and MCP server). |
-| `packages/cli` (`apilimiter`) | `apilimiter audit [path] [--json]`: lists unprotected routes by risk, exits 1 on high risk (usable in CI). |
+| `packages/cli` (`apilimiter`) | `audit`, `add`, `bench` commands (below). |
+
+## Commands
+
+```
+apilimiter audit [path] [--json]          # list unprotected routes by risk; exits 1 on high risk (CI-friendly)
+apilimiter add [path] --proxies 1 [--redis] [--yes]
+                                          # app-wide limiter + strict limiter on login/signup/reset routes;
+                                          # prints only the inserted lines, writes only with --yes
+apilimiter bench http://localhost:3000/ --label after
+                                          # load test; local addresses only; keeps a table of runs
+```
+
+## Measured
+
+Demo server (`examples/server.ts`), memory store, 50 connections, 10 s per run, one laptop (2026-12-09):
+
+| Run | req/s | p99 latency | Let through | Blocked |
+|---|---|---|---|---|
+| Limiter off (`RATELIMIT_DISABLED=1`) | 47,702 | 2 ms | all | 0 |
+| Limiter on, limit never reached | 46,444 | 3 ms | all | 0 |
+| Limiter on, 100/min | 44,577 | 3 ms | 118 (100 burst + 10 s refill) | 490,188 |
+
+Overhead of the limiter: about 2.6% throughput. Redis-store numbers: not measured yet.
+
+Reproduce:
+
+```
+RATELIMIT_DISABLED=1 node examples/server.ts   # then: apilimiter bench http://127.0.0.1:3000/ --label off
+node examples/server.ts                         # then: apilimiter bench http://127.0.0.1:3000/ --label on
+```
 
 ## Use the limiter
 
@@ -37,7 +67,9 @@ REDIS_URL=redis://localhost:6379 npm test    # with Redis: docker run -p 6379:63
 
 - [x] Limiter + concurrency tests
 - [x] `audit` (100% recall/precision on the 4 bundled fixtures; real-world apps not measured yet)
-- [ ] `add`, `bench`, `report`
+- [x] `add` (inserts lines only; tested on all fixtures: audit comes back clean, files still parse, second run changes nothing)
+- [x] `bench` (localhost only unless `--allow-remote`)
+- [ ] HTML `report`, Redis-store benchmarks
 - [ ] Agent skills
 - [ ] MCP server
 

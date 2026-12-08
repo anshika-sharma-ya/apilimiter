@@ -95,6 +95,8 @@ export interface Options {
 
 export function rateLimit(opts: Options) {
   if (!(opts.limit >= 1) || !(opts.windowMs > 0)) throw new Error("apilimiter: limit must be >= 1 and windowMs > 0");
+  // For before/after load tests (`apilimiter bench`). Read once at startup.
+  if (process.env.RATELIMIT_DISABLED === "1") return function apilimiterDisabled(_req: any, _res: any, next: () => void) { next(); };
   const store = opts.store ?? new MemoryStore();
   const key = opts.key ?? ((req: any) => req.ip ?? req.socket?.remoteAddress ?? "unknown");
   const onError = opts.onStoreError ?? "allow";
