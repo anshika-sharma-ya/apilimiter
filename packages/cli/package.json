@@ -2,6 +2,42 @@
   "name": "apilimiter-cli",
   "version": "0.1.0",
   "type": "module",
-  "bin": { "apilimiter": "src/cli.ts" },
-  "dependencies": { "@apilimiter/core": "0.1.0" }
+  "bin": {
+    "apilimiter": "dist/cli.js"
+  },
+  "dependencies": {
+    "typescript": "^5.9.0",
+    "autocannon": "^8.0.0 || ^9.0.0"
+  },
+  "license": "MIT",
+  "author": "anshika-sharma-ya",
+  "homepage": "https://github.com/anshika-sharma-ya/apilimiter#readme",
+  "bugs": "https://github.com/anshika-sharma-ya/apilimiter/issues",
+  "engines": {
+    "node": ">=20"
+  },
+  "description": "Audit, add and load-test rate limits in Express APIs. Used by the APILimiter agent skills.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anshika-sharma-ya/apilimiter.git",
+    "directory": "packages/cli"
+  },
+  "keywords": [
+    "rate-limit",
+    "express",
+    "cli",
+    "security",
+    "load-test",
+    "agent-skills"
+  ],
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "esbuild src/cli.ts --bundle --platform=node --format=esm --target=node20 --outfile=dist/cli.js --external:typescript --external:autocannon"
+  },
+  "devDependencies": {
+    "@apilimiter/core": "0.1.0"
+  }
 }

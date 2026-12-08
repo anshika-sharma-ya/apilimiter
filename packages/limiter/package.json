@@ -3,8 +3,46 @@
   "version": "0.1.0",
   "description": "Redis-backed token-bucket rate limiter for Express. Atomic under concurrency.",
   "type": "module",
-  "main": "src/index.ts",
   "license": "MIT",
-  "peerDependencies": { "ioredis": ">=5" },
-  "peerDependenciesMeta": { "ioredis": { "optional": true } }
+  "peerDependencies": {
+    "ioredis": ">=5"
+  },
+  "peerDependenciesMeta": {
+    "ioredis": {
+      "optional": true
+    }
+  },
+  "author": "anshika-sharma-ya",
+  "homepage": "https://github.com/anshika-sharma-ya/apilimiter#readme",
+  "bugs": "https://github.com/anshika-sharma-ya/apilimiter/issues",
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anshika-sharma-ya/apilimiter.git",
+    "directory": "packages/limiter"
+  },
+  "keywords": [
+    "rate-limit",
+    "rate-limiter",
+    "express",
+    "middleware",
+    "redis",
+    "token-bucket"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p ."
+  }
 }

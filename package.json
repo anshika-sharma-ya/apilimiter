@@ -6,9 +6,14 @@
     "packages/*"
   ],
   "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "prepare": "npm run build",
+    "pretest": "npm run build",
     "test": "node --test \"packages/*/test/*.test.ts\""
   },
   "devDependencies": {
+    "@types/node": "^24.19.4",
+    "esbuild": "^0.28.2",
     "ioredis": "^6.1.1"
   }
 }

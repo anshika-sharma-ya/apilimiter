@@ -53,9 +53,21 @@ app.post("/login", rateLimit({ ...presets.auth, store: new RedisStore(new Redis(
 
 Presets: `auth` (5/min, never fails open), `api` (100/min), `strict` (20/min, returns 503 if Redis is down).
 
+## Publishing
+
+`npm install` builds both packages (`dist/`). To publish, logged in with `npm login`:
+
+```
+npm test
+npm publish -w packages/limiter --access public
+npm publish -w packages/cli --access public
+```
+
+The limiter must be published first: `apilimiter add` writes it into users' package.json.
+
 ## Development
 
-Node 24+ (runs TypeScript directly).
+Node 24+ for development (tests run the TypeScript sources directly). Published packages run on Node 20+.
 
 ```
 npm install
@@ -71,7 +83,8 @@ REDIS_URL=redis://localhost:6379 npm test    # with Redis: docker run -p 6379:63
 - [x] `bench` (localhost only unless `--allow-remote`)
 - [ ] HTML `report`, Redis-store benchmarks
 - [x] Agent skills: `add-rate-limit`, `api-audit`, `load-test`, `rate-limit-guard` for Claude Code, Codex, Antigravity ([INSTALL.md](INSTALL.md))
-- [ ] Publish `apilimiter` and `apilimiter-cli` to npm (the skills call `npx -y apilimiter-cli`)
+- [x] Packages build to plain JS; packed tarballs tested in a fresh Express app (audit → add → 5 logins pass, 6th gets 429)
+- [ ] Publish to npm (see Publishing above)
 - [ ] MCP server
 
 Design: [docs/superpowers/specs/2026-12-09-apilimiter-design.md](docs/superpowers/specs/2026-12-09-apilimiter-design.md)
