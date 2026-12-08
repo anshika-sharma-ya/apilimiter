@@ -54,7 +54,7 @@ test("auth routes get the auth limiter once; already-limited routes are left alo
     assert.match(auth, /router\.post\("\/signup", authLimiter, \(req/);
     assert.match(auth, /router\.post\("\/login", loginLimiter, \(req/);
     // the file already has express-rate-limit's `rateLimit`, so ours is renamed
-    assert.match(auth, /const \{ rateLimit: apiRateLimit, presets \} = require\("apilimiter-express"\);\nconst authLimiter = apiRateLimit\(/);
+    assert.match(auth, /const \{ rateLimit: apiRateLimit, presets \} = require\("apilimiter-express"\);\r?\nconst authLimiter = apiRateLimit\(/);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
