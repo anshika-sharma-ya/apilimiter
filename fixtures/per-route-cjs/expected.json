@@ -1,0 +1,1 @@
+["no-global-limiter", "trust-proxy", "unprotected-route POST /signup", "unprotected-route GET /items", "unprotected-route POST /items"]

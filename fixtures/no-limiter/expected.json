@@ -1,0 +1,1 @@
+["no-global-limiter", "unprotected-route POST /login", "unprotected-route GET /users", "unprotected-route DELETE /users/:id"]

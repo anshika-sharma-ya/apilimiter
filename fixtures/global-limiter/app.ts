@@ -1,0 +1,11 @@
+import express from "express";
+import { rateLimit, RedisStore } from "apilimiter";
+import { Redis } from "ioredis";
+import orders from "./orders.ts";
+const app = express();
+app.set("trust proxy", 1);
+app.get("/early", (req, res) => res.send("registered before the limiter"));
+app.use(rateLimit({ limit: 100, windowMs: 60_000, store: new RedisStore(new Redis()) }));
+app.get("/health", (req, res) => res.send("ok"));
+app.use("/orders", orders);
+app.listen(3000);

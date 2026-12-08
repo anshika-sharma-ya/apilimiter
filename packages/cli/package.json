@@ -1,0 +1,7 @@
+{
+  "name": "apilimiter-cli",
+  "version": "0.1.0",
+  "type": "module",
+  "bin": { "apilimiter": "src/cli.ts" },
+  "dependencies": { "@apilimiter/core": "0.1.0" }
+}
