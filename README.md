@@ -70,7 +70,8 @@ REDIS_URL=redis://localhost:6379 npm test    # with Redis: docker run -p 6379:63
 - [x] `add` (inserts lines only; tested on all fixtures: audit comes back clean, files still parse, second run changes nothing)
 - [x] `bench` (localhost only unless `--allow-remote`)
 - [ ] HTML `report`, Redis-store benchmarks
-- [ ] Agent skills
+- [x] Agent skills: `add-rate-limit`, `api-audit`, `load-test`, `rate-limit-guard` for Claude Code, Codex, Antigravity ([INSTALL.md](INSTALL.md))
+- [ ] Publish `apilimiter` and `apilimiter-cli` to npm (the skills call `npx -y apilimiter-cli`)
 - [ ] MCP server
 
 Design: [docs/superpowers/specs/2026-12-09-apilimiter-design.md](docs/superpowers/specs/2026-12-09-apilimiter-design.md)

@@ -1,0 +1,10 @@
+{
+  "name": "apilimiter",
+  "version": "0.1.0",
+  "description": "Rate limiting for Express APIs: audit unprotected routes, add limits safely, load-test before/after.",
+  "author": { "name": "anshika-sharma-ya", "url": "https://github.com/anshika-sharma-ya" },
+  "homepage": "https://github.com/anshika-sharma-ya/apilimiter",
+  "repository": "https://github.com/anshika-sharma-ya/apilimiter",
+  "license": "MIT",
+  "keywords": ["rate-limit", "express", "api", "security", "redis"]
+}

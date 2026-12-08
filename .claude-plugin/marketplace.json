@@ -1,0 +1,14 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "apilimiter",
+  "description": "Rate limiting skills for Express APIs.",
+  "owner": { "name": "anshika-sharma-ya", "url": "https://github.com/anshika-sharma-ya" },
+  "plugins": [
+    {
+      "name": "apilimiter",
+      "description": "Audit unprotected Express routes, add rate limits safely, load-test before/after.",
+      "source": "./",
+      "category": "security"
+    }
+  ]
+}

@@ -43,6 +43,17 @@ test("blocks with 429 and rate-limit headers once the limit is used", async () =
   assert.equal((await hit(mw, "2.2.2.2")).passed, true);
 });
 
+test("two limiters on one shared store keep separate counts", async () => {
+  const store = new MemoryStore();
+  const appWide = rateLimit({ limit: 100, windowMs: 60_000, store });
+  const auth = rateLimit({ limit: 2, windowMs: 60_000, store });
+  for (let i = 0; i < 10; i++) await hit(appWide); // normal browsing
+  assert.equal((await hit(auth)).passed, true); // login budget untouched
+  assert.equal((await hit(auth)).passed, true);
+  assert.equal((await hit(auth)).passed, false);
+  assert.equal((await hit(appWide)).passed, true);
+});
+
 test("tokens refill over time", async () => {
   const store = new MemoryStore();
   await store.take("r", 1, 50);

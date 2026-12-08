@@ -1,0 +1,12 @@
+{
+  "name": "apilimiter",
+  "interface": { "displayName": "APILimiter" },
+  "plugins": [
+    {
+      "name": "apilimiter",
+      "source": { "source": "url", "url": "https://github.com/anshika-sharma-ya/apilimiter.git", "ref": "main" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Security"
+    }
+  ]
+}

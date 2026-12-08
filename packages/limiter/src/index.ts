@@ -98,7 +98,10 @@ export function rateLimit(opts: Options) {
   // For before/after load tests (`apilimiter bench`). Read once at startup.
   if (process.env.RATELIMIT_DISABLED === "1") return function apilimiterDisabled(_req: any, _res: any, next: () => void) { next(); };
   const store = opts.store ?? new MemoryStore();
-  const key = opts.key ?? ((req: any) => req.ip ?? req.socket?.remoteAddress ?? "unknown");
+  const clientKey = opts.key ?? ((req: any) => req.ip ?? req.socket?.remoteAddress ?? "unknown");
+  // Limiters sharing one store must not share buckets: the 100/min app limit would eat the 5/min auth budget.
+  // Same settings -> same bucket, so an auth limiter declared in two files still counts once per client.
+  const key = (req: any) => `${opts.limit}/${opts.windowMs}:${clientKey(req)}`;
   const onError = opts.onStoreError ?? "allow";
   let fallback: MemoryStore | undefined;
 
