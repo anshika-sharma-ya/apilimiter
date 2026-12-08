@@ -55,7 +55,7 @@ export function add(root: string, opts: AddOptions = {}) {
     }
     if (!splices.length) continue;
 
-    const header = f.text.includes('"apilimiter"') || f.text.includes("'apilimiter'") ? [] : importLines(f, n, opts.redis);
+    const header = f.text.includes('"apilimiter-express"') || f.text.includes("'apilimiter-express'") ? [] : importLines(f, n, opts.redis);
     if (opts.redis && !f.text.includes("limiterStore")) header.push(`const limiterStore = new ${n.RedisStore}(new ${n.Redis}(process.env.REDIS_URL));`);
     if (needsAuth) header.push(`const authLimiter = ${n.rateLimit}({ ...${n.presets}.auth${store} });`);
     if (header.length) {
@@ -90,7 +90,7 @@ function importLines(f: ScannedFile, n: Names, redis?: boolean) {
     f.esm
       ? `import { ${names.map((x) => spec(x, " as ")).join(", ")} } from "${pkg}";`
       : `const { ${names.map((x) => spec(x, ": ")).join(", ")} } = require("${pkg}");`;
-  return [from(redis ? ["rateLimit", "presets", "RedisStore"] : ["rateLimit", "presets"], "apilimiter"), ...(redis ? [from(["Redis"], "ioredis")] : [])];
+  return [from(redis ? ["rateLimit", "presets", "RedisStore"] : ["rateLimit", "presets"], "apilimiter-express"), ...(redis ? [from(["Redis"], "ioredis")] : [])];
 }
 
 function addDependencies(root: string, opts: AddOptions, edits: Edit[]) {
@@ -98,7 +98,7 @@ function addDependencies(root: string, opts: AddOptions, edits: Edit[]) {
   if (!existsSync(p)) return;
   const raw = readFileSync(p, "utf8");
   const pkg = JSON.parse(raw);
-  const want: Record<string, string> = { apilimiter: "^0.1.0", ...(opts.redis ? { ioredis: "^5.0.0" } : {}) };
+  const want: Record<string, string> = { "apilimiter-express": "^0.1.0", ...(opts.redis ? { ioredis: "^5.0.0" } : {}) };
   const missing = Object.keys(want).filter((d) => !pkg.dependencies?.[d]);
   if (!missing.length) return;
   pkg.dependencies = { ...pkg.dependencies, ...Object.fromEntries(missing.map((d) => [d, want[d]])) };

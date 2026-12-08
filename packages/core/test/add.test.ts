@@ -54,7 +54,7 @@ test("auth routes get the auth limiter once; already-limited routes are left alo
     assert.match(auth, /router\.post\("\/signup", authLimiter, \(req/);
     assert.match(auth, /router\.post\("\/login", loginLimiter, \(req/);
     // the file already has express-rate-limit's `rateLimit`, so ours is renamed
-    assert.match(auth, /const \{ rateLimit: apiRateLimit, presets \} = require\("apilimiter"\);\nconst authLimiter = apiRateLimit\(/);
+    assert.match(auth, /const \{ rateLimit: apiRateLimit, presets \} = require\("apilimiter-express"\);\nconst authLimiter = apiRateLimit\(/);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
@@ -66,7 +66,7 @@ test("imports go before app code even when a require comes after express()", () 
     writeFileSync(join(dir, "server.js"), 'const express = require("express");\nconst app = express();\nconst cors = require("cors");\napp.post("/login", (req, res) => res.send("ok"));\n');
     add(dir, { write: true });
     const out = readFileSync(join(dir, "server.js"), "utf8");
-    assert.ok(out.indexOf('require("apilimiter")') < out.indexOf("app.use(rateLimit"));
+    assert.ok(out.indexOf('require("apilimiter-express")') < out.indexOf("app.use(rateLimit"));
     assert.ok(out.indexOf("const authLimiter") < out.indexOf('app.post("/login", authLimiter'));
   } finally {
     rmSync(dir, { recursive: true, force: true });
@@ -84,7 +84,7 @@ test("--redis wires a shared store; --proxies sets trust proxy; CRLF files stay 
     assert.match(out, /app\.set\("trust proxy", 2\);\r\napp\.use\(rateLimit\(\{ \.\.\.presets\.api, store: limiterStore \}\)\);/);
     assert.ok(!/[^\r]\n/.test(out), "every newline is CRLF");
     const pkg = readFileSync(join(dir, "package.json"), "utf8");
-    assert.deepEqual(JSON.parse(pkg).dependencies, { apilimiter: "^0.1.0", ioredis: "^5.0.0" });
+    assert.deepEqual(JSON.parse(pkg).dependencies, { "apilimiter-express": "^0.1.0", ioredis: "^5.0.0" });
     assert.match(pkg, /^ {4}"name"/m); // kept 4-space indent
   } finally {
     rmSync(dir, { recursive: true, force: true });

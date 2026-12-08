@@ -6,9 +6,9 @@ Rate limiting for Express APIs, plus a tool that finds the routes you forgot to 
 
 | Package | What it is |
 |---|---|
-| `packages/limiter` (`apilimiter`) | Token-bucket middleware. Redis-backed and atomic, so 500 simultaneous requests against a limit of 100 let exactly 100 through. |
+| `packages/limiter` (`apilimiter-express`) | Token-bucket middleware. Redis-backed and atomic, so 500 simultaneous requests against a limit of 100 let exactly 100 through. |
 | `packages/core` | Route scanner used by the CLI (and later the skills and MCP server). |
-| `packages/cli` (`apilimiter`) | `audit`, `add`, `bench` commands (below). |
+| `packages/cli` (`apilimiter-cli`) | `audit`, `add`, `bench` commands (below). |
 
 ## Commands
 
@@ -43,7 +43,7 @@ node examples/server.ts                         # then: apilimiter bench http://
 ## Use the limiter
 
 ```js
-import { rateLimit, RedisStore, presets } from "apilimiter";
+import { rateLimit, RedisStore, presets } from "apilimiter-express";
 import { Redis } from "ioredis";
 
 app.set("trust proxy", 1); // behind one proxy/load balancer

@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
-import { rateLimit } from "apilimiter";
+import { rateLimit } from "apilimiter-express";
 import { bench } from "../src/index.ts";
 
 test("refuses non-local targets unless allowRemote", async () => {

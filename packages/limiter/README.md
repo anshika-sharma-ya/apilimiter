@@ -1,14 +1,14 @@
-# apilimiter
+# apilimiter-express
 
 Token-bucket rate limiting middleware for Express (or any `(req, res, next)` server). With Redis, every check is one atomic Lua script, so 500 simultaneous requests against a limit of 100 let exactly 100 through, across any number of app servers.
 
 ```
-npm install apilimiter ioredis
+npm install apilimiter-express ioredis
 ```
 
 ```js
 import express from "express";
-import { rateLimit, RedisStore, presets } from "apilimiter";
+import { rateLimit, RedisStore, presets } from "apilimiter-express";
 import { Redis } from "ioredis";
 
 const app = express();

@@ -1,6 +1,6 @@
 # APILimiter — Design
 
-npm package: `apilimiter` (lowercase; npm requires it). Date: 2026-12-09
+npm packages: `apilimiter-express` (the middleware; `apilimiter` is blocked by npm because `api-limiter` exists) and `apilimiter-cli`. Date: 2026-12-09
 
 ## 1. Intent
 

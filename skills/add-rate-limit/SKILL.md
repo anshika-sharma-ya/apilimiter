@@ -22,7 +22,7 @@ Run it as `npx -y apilimiter-cli <command>`. If npm says the package is not foun
 
 4. **Dry run.** `npx -y apilimiter-cli add --proxies <n> [--redis]`. Show the user the inserted lines and any notes it prints.
 
-5. **Apply** after the user agrees (or your normal edit approval): the same command with `--yes`. Then run the project's package manager install (`npm install`) so `apilimiter` (and `ioredis` with `--redis`) are installed.
+5. **Apply** after the user agrees (or your normal edit approval): the same command with `--yes`. Then run the project's package manager install (`npm install`) so `apilimiter-express` (and `ioredis` with `--redis`) are installed.
 
 6. **Verify.**
    - Run the project's tests if it has any. If they fail because of the change, show `git diff`, and revert with the user's OK.

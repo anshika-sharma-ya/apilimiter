@@ -1,5 +1,5 @@
 {
-  "name": "apilimiter",
+  "name": "apilimiter-express",
   "version": "0.1.0",
   "description": "Redis-backed token-bucket rate limiter for Express. Atomic under concurrency.",
   "type": "module",

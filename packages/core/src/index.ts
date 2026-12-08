@@ -16,7 +16,7 @@ export interface Finding {
 }
 
 const METHODS = new Set(["get", "post", "put", "patch", "delete", "all"]);
-const LIMITER_PACKAGES = new Set(["apilimiter", "express-rate-limit", "express-slow-down", "rate-limiter-flexible"]);
+const LIMITER_PACKAGES = new Set(["apilimiter-express", "express-rate-limit", "express-slow-down", "rate-limiter-flexible"]);
 const AUTH_PATH = /login|signin|signup|register|reset|forgot|otp|verify|token|auth|password/i;
 const RISK_ORDER: Record<Risk, number> = { high: 0, medium: 1, low: 2 };
 

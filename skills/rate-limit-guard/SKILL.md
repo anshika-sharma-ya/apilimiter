@@ -1,11 +1,11 @@
 ---
 name: rate-limit-guard
-description: "While writing or changing Express routes in a project that depends on apilimiter (it is in package.json), keep new routes inside the existing rate limits, and put new login, signup, password-reset, OTP or token routes behind the strict auth limiter. Use whenever you add or edit an Express route (app.get/post/put/patch/delete, router.*) in such a project."
+description: "While writing or changing Express routes in a project that depends on apilimiter-express (it is in package.json), keep new routes inside the existing rate limits, and put new login, signup, password-reset, OTP or token routes behind the strict auth limiter. Use whenever you add or edit an Express route (app.get/post/put/patch/delete, router.*) in such a project."
 ---
 
 # Keep new routes rate-limited
 
-Applies only when `apilimiter` is a dependency in `package.json`. Otherwise do nothing; to suggest adding it, mention the `add-rate-limit` skill once.
+Applies only when `apilimiter-express` is a dependency in `package.json`. Otherwise do nothing; to suggest adding it, mention the `add-rate-limit` skill once.
 
 When you add or change a route:
 

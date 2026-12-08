@@ -1,5 +1,5 @@
 import express from "express";
-import { rateLimit, RedisStore } from "apilimiter";
+import { rateLimit, RedisStore } from "apilimiter-express";
 import { Redis } from "ioredis";
 import orders from "./orders.ts";
 const app = express();
