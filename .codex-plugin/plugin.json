@@ -2,19 +2,33 @@
   "name": "apilimiter",
   "version": "0.1.0",
   "description": "Rate limiting for Express APIs: audit unprotected routes, add limits safely, load-test before/after.",
-  "author": { "name": "anshika-sharma-ya", "url": "https://github.com/anshika-sharma-ya" },
+  "author": {
+    "name": "anshika-sharma-ya",
+    "url": "https://github.com/anshika-sharma-ya"
+  },
   "homepage": "https://github.com/anshika-sharma-ya/apilimiter",
   "repository": "https://github.com/anshika-sharma-ya/apilimiter",
   "license": "MIT",
-  "keywords": ["rate-limit", "express", "api", "security"],
-  "skills": "./skills/",
+  "keywords": [
+    "rate-limit",
+    "express",
+    "api",
+    "security"
+  ],
+  "skills": "./plugin/skills/",
   "interface": {
     "displayName": "APILimiter",
     "shortDescription": "Rate limits for Express APIs",
     "developerName": "anshika-sharma-ya",
     "category": "Security",
-    "capabilities": ["Instructions"],
+    "capabilities": [
+      "Instructions"
+    ],
     "websiteURL": "https://github.com/anshika-sharma-ya/apilimiter",
-    "defaultPrompt": ["Audit my API for missing rate limits.", "Add rate limiting to this Express app.", "Load-test my API before and after rate limiting."]
+    "defaultPrompt": [
+      "Audit my API for missing rate limits.",
+      "Add rate limiting to this Express app.",
+      "Load-test my API before and after rate limiting."
+    ]
   }
 }

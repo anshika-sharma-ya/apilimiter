@@ -16,4 +16,4 @@ When you add or change a route:
 3. **Never** remove or loosen a limiter, or raise a limit, unless the user asked.
 4. In your summary, say in one line which limiter the new route is behind.
 
-If unsure whether a route is covered, run `npx -y apilimiter-cli audit` and check the route is not listed.
+If unsure whether a route is covered, run `npx -y apilimiter-cli@0.1.0 audit` and check the route is not listed.

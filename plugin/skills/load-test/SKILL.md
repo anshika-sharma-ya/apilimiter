@@ -5,7 +5,7 @@ description: "Load-test the user's own API running on their machine with the api
 
 # Load-test an API
 
-Run as `npx -y apilimiter-cli bench <url>`. If npm says the package is not found, tell the user the CLI is not installed and stop.
+Run as `npx -y apilimiter-cli@0.1.0 bench <url>`. If `npx` cannot fetch it (offline, or npm blocked), tell the user and stop.
 
 ## Safety, first
 
@@ -17,7 +17,7 @@ Run as `npx -y apilimiter-cli bench <url>`. If npm says the package is not found
 
 1. Find how the app starts (`package.json` scripts) and its port. Pick the URL to test with the user.
 2. **Before:** start the app with `RATELIMIT_DISABLED=1` (turns apilimiter off), wait until the URL answers, then:
-   `npx -y apilimiter-cli bench <url> --label before --duration 10 --connections 50`
+   `npx -y apilimiter-cli@0.1.0 bench <url> --label before --duration 10 --connections 50`
    Stop the app.
 3. **After:** start the app normally, run the same command with `--label after`. Stop the app.
 4. The CLI prints a table of recent runs and saves them in `.apilimiter/bench.json`. Suggest adding `.apilimiter/` to `.gitignore`.

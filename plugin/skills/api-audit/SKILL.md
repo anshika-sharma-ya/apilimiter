@@ -5,7 +5,7 @@ description: "Find Express API routes that have no rate limit, ranked by risk, w
 
 # Audit API rate limits
 
-Read-only. Run `npx -y apilimiter-cli audit --json` in the project root (or the folder the user names). If npm says the package is not found, tell the user the CLI is not installed and stop.
+Read-only. Run `npx -y apilimiter-cli@0.1.0 audit --json` in the project root (or the folder the user names). If `npx` cannot fetch it (offline, or npm blocked), tell the user and stop.
 
 Exit code 1 means high-risk findings exist. It is not a failure.
 
